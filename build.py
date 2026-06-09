@@ -103,7 +103,7 @@ tbody td.num{text-align:right;color:#9ca3af}
 <body>
 <header>
   <h1>CHE Toxicology Dashboard</h1>
-  <span>Poison Control Center &mdash; Clinical Monitoring</span>
+  <span>Poison Control Center &mdash; Clinical Monitoring &nbsp;|&nbsp; v1.0</span>
 </header>
 <div class="kpi-bar">
   <div class="kpi"><div class="val" id="k1">-</div><div class="lbl">Total Cases</div></div>
@@ -655,7 +655,7 @@ function render(){
   renderTable(d);
 }
 
-let tblSortCol=null, tblSortDir=1;
+let tblSortCol='date', tblSortDir=-1;
 let tblData=[];
 
 function sortTable(col){
@@ -725,6 +725,12 @@ function fillTableBody(rows){
 
 function renderTable(d){
   tblData=d;
+  // Sync header sort indicators
+  document.querySelectorAll('#dataTable thead th').forEach(th=>{
+    th.classList.remove('asc','desc');
+    if(tblSortCol && th.getAttribute('onclick')==="sortTable('"+tblSortCol+"')")
+      th.classList.add(tblSortDir===1?'asc':'desc');
+  });
   const MAX=500;
   const note=document.getElementById('tblNote');
   note.textContent=d.length>MAX
@@ -756,9 +762,9 @@ render();
 </body>
 </html>"""
 
-with open(r"C:\Users\vanta\Documents\gilad\che\dashboard.html","w",encoding="utf-8") as f:
+with open(r"C:\Users\vanta\Documents\gilad\che\index.html","w",encoding="utf-8") as f:
     f.write(html)
 
-size=os.path.getsize(r"C:\Users\vanta\Documents\gilad\che\dashboard.html")
-first3=open(r"C:\Users\vanta\Documents\gilad\che\dashboard.html","rb").read(3)
+size=os.path.getsize(r"C:\Users\vanta\Documents\gilad\che\index.html")
+first3=open(r"C:\Users\vanta\Documents\gilad\che\index.html","rb").read(3)
 print(f"Written {size/1024/1024:.1f}MB, first bytes={list(first3)}")
